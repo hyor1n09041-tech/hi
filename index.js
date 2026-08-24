@@ -71,7 +71,7 @@ client.once('ready', async () => {
     console.log(`성공적으로 로그인했습니다: ${client.user.tag}`);
 
     // [필수 입력 2] 봇 토큰 입력
-    const rest = new REST({ version: '10' }).setToken('MTU0MDk2Mjg1MzcxOTM4NDA3NA.GTJO7Q.CD3QWfRYyD6kL25dVoSqeLuUllVLlaz0s48TSI');
+    const rest = new REST({ version: '10' }).setToken(process.env.TOKEN);
     try {
         await rest.put(
             Routes.applicationCommands(client.user.id),
@@ -92,7 +92,7 @@ client.once('ready', async () => {
                 if (guild) {
                     try {
                         const member = await guild.members.fetch(userId);
-                        await addPointsAndLog(guild, member.user, member, 50, '🎙️ 음성 채널 30분 이용');
+                        await addPointsAndLog(guild, member.user, member, 50, '음성 채널 30분 이용');
                     } catch (e) {
                         console.error('유저 정보 페치 실패:', e);
                     }
@@ -157,4 +157,4 @@ client.on('interactionCreate', async (interaction) => {
 });
 
 // [필수 입력 3] 봇 토큰 입력
-client.login('MTU0MDk2Mjg1MzcxOTM4NDA3NA.GTJO7Q.CD3QWfRYyD6kL25dVoSqeLuUllVLlaz0s48TSI');
+client.login('process.env.TOKEN');
