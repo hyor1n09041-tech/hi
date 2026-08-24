@@ -157,4 +157,4 @@ client.on('interactionCreate', async (interaction) => {
 });
 
 // [필수 입력 3] 봇 토큰 입력
-client.login('process.env.TOKEN');
+client.login(process.env.TOKEN);
