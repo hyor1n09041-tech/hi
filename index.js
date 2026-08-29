@@ -1,3 +1,9 @@
+const express = require('express');
+const app = express();
+
+app.get('/', (req, res) => res.send('Bot is alive!'));
+app.listen(3000, () => console.log('Server is ready.'));
+
 const { Client, GatewayIntentBits, EmbedBuilder, REST, Routes, SlashCommandBuilder } = require('discord.js');
 
 const client = new Client({
@@ -27,7 +33,7 @@ async function addPointsAndLog(guild, user, member, amount, reason) {
 
     console.log(`[포인트 적립 성공] ${user.tag} (+${amount}pt) - 현재: ${newPoint}pt`);
 
-    if (!LOG_CHANNEL_ID || LOG_CHANNEL_ID === '여기에_채널_ID를_입력하세요') {
+    if (!LOG_CHANNEL_ID || LOG_CHANNEL_ID === '1539122844376764481') {
         console.log('[알림] LOG_CHANNEL_ID가 설정되지 않아 임베드를 보내지 않습니다.');
         return;
     }
@@ -71,7 +77,7 @@ client.once('ready', async () => {
     console.log(`성공적으로 로그인했습니다: ${client.user.tag}`);
 
     // [필수 입력 2] 봇 토큰 입력
-    const rest = new REST({ version: '10' }).setToken(process.env.TOKEN);
+    const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
     try {
         await rest.put(
             Routes.applicationCommands(client.user.id),
@@ -157,4 +163,4 @@ client.on('interactionCreate', async (interaction) => {
 });
 
 // [필수 입력 3] 봇 토큰 입력
-client.login(process.env.TOKEN);
+client.login(process.env.DISCORD_TOKEN);
